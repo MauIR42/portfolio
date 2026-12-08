@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="17.991665mm"
+   height="17.991667mm"
+   viewBox="0 0 17.991665 17.991667"
+   version="1.1"
+   id="svg1"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1">
+    <linearGradient
+       id="linearGradient2">
+      <stop
+         style="stop-color:#90450d;stop-opacity:0.45026177;"
+         offset="0"
+         id="stop2" />
+      <stop
+         style="stop-color:#e2ba05;stop-opacity:0.79057592;"
+         offset="0.59281433"
+         id="stop7" />
+      <stop
+         style="stop-color:#55a917;stop-opacity:0.56020945;"
+         offset="0.92814374"
+         id="stop4" />
+    </linearGradient>
+    <linearGradient
+       xlink:href="#linearGradient2"
+       id="linearGradient3"
+       x1="61.174622"
+       y1="91.848427"
+       x2="45.299622"
+       y2="91.848427"
+       gradientUnits="userSpaceOnUse"
+       spreadMethod="pad"
+       gradientTransform="translate(-44.307476,-17.12204)" />
+  </defs>
+  <g
+     id="layer1"
+     transform="translate(-20.104225,-73.605948)">
+    <g
+       id="g10"
+       transform="translate(-24.608617,-2.8345005)">
+      <g
+         id="g9"
+         transform="translate(24.59816,7.106135)">
+        <g
+           id="g8"
+           transform="translate(19.970344,3.607546)">
+          <g
+             id="g7"
+             transform="translate(-43.805916,-16.878162)">
+            <circle
+               style="fill:#000000;stroke-width:0.12842"
+               id="path1"
+               cx="52.946087"
+               cy="91.600761"
+               r="8.9958334" />
+          </g>
+          <circle
+             style="fill:url(#linearGradient3);stroke-width:0.122115"
+             id="path2"
+             cx="8.9296417"
+             cy="74.726379"
+             r="7.9375" />
+        </g>
+        <circle
+           style="fill:#000000;fill-opacity:1;stroke-width:0.0610574"
+           id="path2-8"
+           cx="28.940882"
+           cy="78.386307"
+           r="3.96875" />
+      </g>
+      <ellipse
+         style="fill:#ffffff;fill-opacity:1;stroke-width:0.0261181"
+         id="path2-8-5"
+         cx="57.530888"
+         cy="85.514626"
+         rx="2.0327837"
+         ry="1.4178299" />
+    </g>
+  </g>
+</svg>

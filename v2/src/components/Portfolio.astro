@@ -1,0 +1,156 @@
+---
+
+
+import JobCard from './JobCard.astro';
+
+---
+
+<div id="portfolio" class="portfolio container">
+    <h2>Portfolio</h2>
+    <div class="main ">
+        <JobCard
+            frameworks={["mongo","express","angular","node"]}
+            languages={["ts","js"]}
+            main='astroP'
+            url='https://github.com/MauIR42'
+
+            >
+            <p>This template! Explore inside the code to check 
+                if you like how the code was done, 
+                also you can reuse it if you like.</p>
+        </JobCard>
+        <JobCard
+            frameworks={["mongo","express","angular","node"]}
+            languages={["ts","js"]}
+            main='mock'
+            url='https://github.com/MauIR42'
+
+            >
+            <p>This template! Explore inside the code to check 
+                if you like how the code was done, 
+                also you can reuse it if you like.</p>
+        </JobCard>
+        <!-- <div class="card">
+            <Image src={astroP} alt={"mongo icon"} class='main-img'/>
+            <div class="main-content">
+                <h3>Portfolio</h3>
+                <div class="technologies">
+                    <Image src={mongo} alt={"mongo icon"}/>
+                    <Image src={express} alt={"express icon"}/>
+                    <Image src={angular} alt={"angular icon"}/>
+                    <Image src={node} alt={"node icon"}/>
+                </div>
+                <div class="technologies">
+                    <Image src={ts} alt={"typescript icon"}/>
+                    <Image src={js} alt={"javascript icon"}/>
+                </div>
+                <div class="description">
+                    <p>This template! Explore inside the code to check if you like how the code was done, also you can reuse it if you like.</p>
+                </div>
+                <button class="btn"> Check repository </button>
+            </div>
+        </div>
+        <div class="card">
+            <Image src={mock} alt={"mongo icon"} class='main-img'/>
+
+            <div class="main-content">
+                <h3>Portfolio</h3>
+                <div class="technologies">
+                    <Image src={mongo} alt={"mongo icon"}/>
+                    <Image src={express} alt={"express icon"}/>
+                    <Image src={angular} alt={"angular icon"}/>
+                    <Image src={node} alt={"node icon"}/>
+                </div>
+                <div class="technologies">
+                    <Image src={ts} alt={"typescript icon"}/>
+                    <Image src={js} alt={"javascript icon"}/>
+                </div>
+                <div class="description">
+                    <p>This template! Explore inside the code to check if you like how the code was done, also you can reuse it if you like.</p>
+                </div>
+                <button class="btn"> Check repository </button>
+            </div>
+        </div> -->
+    </div>
+</div >
+
+<style lang="scss">
+@use "../styles/variables" as v;
+@use '../styles/queries.scss';
+    .portfolio{
+  margin: 5rem auto;
+  color: v.$coral;
+  .main{
+    margin-top: 2rem;
+    display: grid;
+    // justify-content: space-between;
+    align-items: center;
+    justify-items: center;
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: 4rem;
+    column-gap: 10rem;
+    
+    div.card {
+      display: flex;
+      flex-direction: column;
+      width: 30rem;
+      box-shadow: 0 2.4rem 4.8rem rgba(0, 0, 0, 0.700);
+      border-radius: 12px;
+      // height: 53rem;
+      transition: all 0.5s;
+      > .main-img {
+        height: 20rem;
+        width: 100%;
+        border-radius: 12px 12px 0 0;
+      }
+      .main-content {
+        margin: 1.5rem 1.5rem;
+        // height: 100%;
+        // display: flex;
+  
+          h3 {
+            color: v.$strong-coral;
+            margin-bottom: 2rem;
+            font-size: 3rem;
+          }
+  
+          .technologies  {
+            margin-bottom: 2rem;
+            display: flex;
+            // align-items: center;
+            // margin: 0 auto
+            justify-content:center;
+  
+            gap: 2rem;
+            img {
+              width: 3rem;
+              height: 3rem;
+              // stroke: $ghost_white;
+              filter: invert(91%) sepia(72%) saturate(2802%) hue-rotate(184deg) brightness(117%) contrast(95%);
+            }
+          }
+        .description {
+            color: v.$ghost_white;
+            font-size: 2rem;
+            line-height: 1.4;
+        }
+  
+        .btn{
+          // margin: auto;
+          margin: 1rem 0;
+          width: 100%;
+          // justify-content: center;
+          text-align: center;
+          // margin: 0 auto;
+          // margin: 1rem 1rem;
+        }
+      }
+      &:hover{
+        transform: translateY(-1.2rem);
+        box-shadow: 0 3.2rem 6.4rem rgba(230, 126, 34, 0.700);
+        transition: all 0.5s;
+      }
+    }
+  }
+}
+</style>

@@ -1,0 +1,39 @@
+---
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import History from '../components/History.astro';
+import Portfolio from '../components/Portfolio.astro';
+import Presentation from '../components/Presentation.astro';
+import Skills from '../components/Skills.astro';
+import '../styles/global.scss';
+const title = "Mauricio's portfolio | web developer"
+import '@fontsource-variable/nunito';
+---
+
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/logo_v2.svg" />
+		<!-- TODO, move the favicon -->
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+	</head>
+	<body>
+		<Header/>
+		<Presentation/>
+		<History/>
+		<Portfolio/>
+		<Skills/>
+		<Footer/>
+
+	</body>
+</html>
+
+<style is:global>
+	*{
+		font-family: 'Nunito Variable', sans-serif;
+	}	
+</style>

@@ -1,0 +1,125 @@
+---
+interface Props {
+    frameworks: string[];
+    languages: string[];
+    url:string;
+    main: string
+
+}
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import mongo from"../assets/images/logos/frameworks/mongodb.svg";
+import express from"../assets/images/logos/frameworks/express.svg";
+import angular from"../assets/images/logos/frameworks/angular.svg";
+import node from"../assets/images/logos/frameworks/node.svg";
+import ts from"../assets/images/logos/languages/typescript.svg";
+import js from"../assets/images/logos/languages/javascript.svg";
+
+import mock from "../assets/images/mock_project.gif";
+import astroP from "../assets/images/portfolio.gif";
+
+
+const images: Record<string,ImageMetadata> = {
+    'mongo': mongo,
+    'express': express,
+    'angular': angular,
+    'node': node,
+    'ts': ts,
+    'js': js,
+    'mock': mock,
+    'astroP': astroP
+}
+const {frameworks,languages,url,main} = Astro.props;
+---
+
+<div class="card">
+    <!-- <div class="preview"> -->
+    <!-- <img src="./static/images/mock_project.gif"> -->
+    <Image src={images[main]} alt={"ilustrative project gif"} class='main-img'/>
+
+    <div class="main-content">
+        <h3>Portfolio</h3>
+        <div class="technologies">
+            <!-- <Image src={mongo} alt={"mongo icon"}/>
+            <Image src={express} alt={"express icon"}/>
+            <Image src={angular} alt={"angular icon"}/>
+            <Image src={node} alt={"node icon"}/> -->
+            {frameworks.map( (fr:string) => <Image src={images[fr]} alt={fr + ' icon'}/>)}
+        </div>
+        <div class="technologies">
+            {languages.map( (fr:string) => <Image src={images[fr]} alt={fr + ' icon'}/>)}
+        </div>
+        <div class="description">
+            <slot/>
+        </div>
+         <a href={url} target="_blank"><button class="btn">Check repository</button> </a>
+    </div>
+</div>
+
+<style lang="scss">
+@use "../styles/variables" as v;
+@use '../styles/queries.scss';
+div.card {
+      display: flex;
+      flex-direction: column;
+      width: 30rem;
+      box-shadow: 0 2.4rem 4.8rem rgba(0, 0, 0, 0.700);
+      border-radius: 12px;
+      // height: 53rem;
+      transition: all 0.5s;
+      > .main-img {
+        height: 20rem;
+        width: 100%;
+        border-radius: 12px 12px 0 0;
+      }
+      .main-content {
+        margin: 1.5rem 1.5rem;
+        // height: 100%;
+        // display: flex;
+  
+          h3 {
+            color: v.$strong-coral;
+            margin-bottom: 2rem;
+            font-size: 3rem;
+          }
+  
+          .technologies  {
+            margin-bottom: 2rem;
+            display: flex;
+            // align-items: center;
+            // margin: 0 auto
+            justify-content:center;
+  
+            gap: 2rem;
+            img {
+              width: 3rem;
+              height: 3rem;
+              // stroke: $ghost_white;
+              filter: invert(91%) sepia(72%) saturate(2802%) hue-rotate(184deg) brightness(117%) contrast(95%);
+            }
+          }
+        .description {
+            color: v.$ghost_white;
+            font-size: 2rem;
+            line-height: 1.4;
+        }
+        a{
+            width: 100%;  
+        }
+        .btn{
+          // margin: auto;
+          margin: 1rem 0;
+          width: 100%;
+          // justify-content: center;
+          text-align: center;
+          // margin: 0 auto;
+          // margin: 1rem 1rem;
+        }
+      }
+      &:hover{
+        transform: translateY(-1.2rem);
+        box-shadow: 0 3.2rem 6.4rem rgba(230, 126, 34, 0.700);
+        transition: all 0.5s;
+      }
+    }
+</style>

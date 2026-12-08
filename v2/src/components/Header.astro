@@ -1,0 +1,191 @@
+---
+import { Image } from "astro:assets"
+import  menu  from "../assets/icons/menu.svg";
+---
+
+
+<div class="header " id="main">
+    <div class="mobile-icon" id="butonStatus">
+      <Image src={menu}, alt="menu icon" onclick="activeMenu()" loading="eager"></Image>
+        <!-- <img src="./static/icons/menu.svg" > -->
+    </div>
+    <div class="eye">  
+        <div class="pupile"></div>          
+    </div>
+    <nav class="mainNav container">
+        <a  id="resume-button" onclick="select('resume')">Resumen</a>
+        <a  id="portfolio-button" onclick="select('portfolio')">Portfolio</a>
+        <a  id="skills-button" onclick="select('skills')">Skills</a>
+    </nav>
+</div>
+<div class="mobile-menu" id="mobile-menu">
+    <nav class="mainNav container">
+        <a  id="resume-button" onclick="select('resume')">Resumen</a>
+        <a  id="portfolio-button" onclick="select('portfolio')">Portfolio</a>
+        <a  id="skills-button" onclick="select('skills')">Skills</a>
+    </nav>
+</div>
+
+<style lang="scss">
+@use '../styles/_variables.scss' as v;
+@use '../styles/queries.scss';
+.header{
+  &.active {
+    .mobile-icon {
+      background-color: v.$stronger-coral;
+    }
+  }
+  display: flex;
+  justify-content: space-between;
+  // margin: 2rem 0;
+  padding: 0.5rem 4rem;
+  align-items: center;
+  position: sticky;
+  position: -webkit-sticky;
+  top: 0;
+  background-color: v.$gunmetal;
+  z-index: 10;
+  // border-bottom: 1px solid #2D3142 ;
+
+  .mobile-icon {
+    display: none;
+    border-radius: 20px;
+    width: 4rem;
+    height: 4rem;
+    
+     img {
+      width: 2rem;
+      height: 2rem;
+      filter: invert(91%) sepia(72%) saturate(2802%) hue-rotate(184deg) brightness(117%) contrast(95%);
+      margin: 1rem;
+     }
+
+    //  &.active{
+    //   background-color: $stronger-coral;
+    //  }
+  }
+}
+
+.mainNav{
+  // margin: auto;
+  justify-self: flex-end;
+  // margin-top: 5rem;
+  // margin-bottom: 3rem;
+  height: 5rem;
+  text-align: right;
+  align-items: center;
+  display: flex;
+  
+  a {
+    cursor: pointer;
+    background-color: v.$gunmetal;
+    color: v.$ghost_white;
+    margin: 1rem;
+    padding: 1rem;
+    border-radius: 10px;
+    font-size: 2.5rem;
+  }
+  
+  a:hover{
+    color: v.$coral;
+    transition: all 0.8s;
+  }
+  a.selected{
+    // background-color: $coral;
+    // border: 4px solid black;
+    // color: $ghost_white;
+    color: v.$coral;
+  }
+  
+}
+
+  .mobile-menu{
+
+    .mainNav{
+      a{
+        font-size: 5rem;
+      }
+      flex-direction: column;
+    }
+    // margin: 2rem;
+    padding: 2rem;
+    display: none;
+    // background: rgba(0,0,0,0.5);
+    
+    height: 100vh;
+    width: 0%;
+    z-index: 50;
+    transition: all 2s;
+
+
+    &.active{
+      background-color: v.$gunmetal;
+      display: block;
+      position: -webkit-sticky;
+      position: sticky;
+      top:7.5rem;
+      width: 100%;
+      transition: all 2s;
+
+    }
+  }
+
+//   .sticky {
+//   position: -webkit-sticky;
+//   position: sticky;
+//   bottom: 20px;
+//   top: 20px;
+//   left: 20 px;
+//   margin: 2rem;
+//   height: 3rem;
+//   width: 7rem;
+//   border-radius: 8px;
+//   text-align: center;
+//   opacity: 50%;
+//   margin-right: auto;
+//   cursor: pointer;
+//   p {
+//     margin: 1rem;
+//     text-align: center;
+//     font-size: 1.5rem;
+//   }
+//   background-color: v.$coral;
+//   color: v.$ghost_white;
+
+// }
+</style>
+
+<script is:inline>
+  var actual = "None"
+  var displayed = false;
+  function select(objective){
+    // document.getElementById('mobile-menu').classList.remove("active");
+    if(displayed)
+      activeMenu();
+    let curr = document.getElementById(actual);
+    if(curr)
+        curr.classList.remove("selected");
+    actual = objective + '-button';
+    if(objective != 'main')
+        document.getElementById(actual)?.classList.add("selected");
+    // document.getElementById(objective).scrollIntoView({behavior:"smooth",block:"start"})
+    let obj = document.getElementById(objective);
+    var elementPosition = obj?.getBoundingClientRect().top;
+    let offset = (elementPosition ?? 0) + window.scrollY - 100;
+    window.scrollTo({
+        top: offset,
+        behavior: "smooth"
+   });
+}
+function activeMenu(){
+    let type = !displayed;
+    if(type){
+        document.getElementById('mobile-menu')?.classList.add("active");
+        document.getElementById('main')?.classList.add("active");
+    }else{
+        document.getElementById('mobile-menu')?.classList.remove("active");
+        document.getElementById('main')?.classList.remove("active");
+    }
+    displayed = type;
+}
+</script>

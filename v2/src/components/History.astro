@@ -1,0 +1,168 @@
+---
+import HistoryCard from "./HistoryCard.astro"
+---
+
+<div id="resume" class="resume">
+    <div class="container small ">
+        <h2>Employment History</h2>
+        <div class="roadmap">
+            <HistoryCard
+            title="Computer Systems Engineering" 
+            type="Studies"
+            places={["Escuela Superior de Cómputo (ESCOM)","Instituto Politécnico Nacional (IPN)"]}
+            direction="Mexico city"
+            from="August 2016"
+            to="December 2021"
+            isLeft={false}>
+                <p>One of the best places where I have studied. Here I developed my skills on embbeded systems and on web development. 
+                    My last project which I graduated with, was a web application with Angular and Django, this app used users grocery's information 
+                    ( web app and an embbeded system scale to upload the information) and what the user likes ( recommendation system with fuzzy system )
+                    to recommend recipies.
+                </p>
+            </HistoryCard>
+            <HistoryCard
+            title="Web developer" 
+            type="Job"
+            places={["Go Sharp"]}
+            direction="Mexico city"
+            from="July 2019"
+            to="January 2021"
+            isLeft={true}>
+                <p>Migration of code implementation from Django or Angular JS to Angular (9-14) and 
+                    Django Rest, while fixing bugs in previous and current app version. 
+                    Implementation of new technologies such as Celery to redis for backend forms 
+                    validations with database, upload documents to Amazon S3 or Azure Blob storage.
+                </p>
+            </HistoryCard>
+            <HistoryCard
+            title="Head of web development" 
+            type="Job"
+            places={["Go Sharp"]}
+            direction="Mexico city"
+            from="January 2021"
+            to="Present"
+            isLeft={false}>
+            <p>Migration of code implementation from Django or Angular JS to Angular (9-14) and 
+                Django Rest, while fixing bugs in previous and current app version. 
+                Implementation of new technologies such as Celery to redis for backend forms 
+                validations with database, upload documents to Amazon S3 or Azure Blob storage.
+            </p>
+            </HistoryCard>
+        </div>
+    </div> 
+</div >
+
+<style lang="scss">
+    @use "../styles/variables" as v;
+    @use '../styles/queries.scss';
+    .resume{
+  background-color: v.$ghost_white;
+  color: v.$gunmetal;
+  padding: 5rem 0;
+  .roadmap{
+    // display: grid;
+    // grid-template-columns: 2fr 1fr;
+    font-size: 1.8rem;
+    margin: 4rem 0;
+    // color: $ghost_white;
+    .road-row{
+      display: flex;
+      .experience{
+        line-height: 1.5;
+        width: 80rem;
+        box-shadow: 0 2.4rem 4.8rem rgba(0, 0, 0, 0.700);
+        // padding: 0 2rem;
+        background-color: v.$gunmetal;
+        color: v.$ghost_white;
+        margin-bottom: 6rem;
+        padding: 2rem 2rem;
+        border-radius: 12px;
+        .title{
+          font-size: 2.1rem;
+          font-weight: 600;
+          margin-bottom: 1rem;
+        }
+        .basic{
+          display: inline-block;
+          background-color: v.$gunmetal;
+          color: v.$ghost_white;
+          // width: 50rem;
+          border-radius: 12px;
+          // padding: 1rem 3rem;
+          padding: 1rem;
+          bold{
+            color: v.$coral;
+          }
+
+        }
+        .description{
+          margin-top: 1rem;
+          display: none;
+          // text-align: justify;
+          color: v.$ghost_white;
+          font-weight: 400;
+          line-height: 1.6;
+          // letter-spacing: 1;
+          &.active{
+            display: block;
+          }
+        }
+
+        &.right{
+          text-align: right;
+        }
+      }
+      .road{
+        width: 40rem;
+        // z-index: 5;
+        // display: flex;
+        // align-items: center;
+        margin: auto;
+        .line {
+          display: flex;
+          align-items: center;
+          gap: 5px;
+          // overflow: hidden;
+          .dot{
+            width: 5rem;
+            height: 2rem;
+            background-color: v.$gunmetal;
+            // &:nth-last-child(){
+            //   // rot
+            // }
+          }
+
+          &.col {
+            flex-direction: column;
+            // justify-content: ;
+            align-items: end;
+            .dot{
+              height: 5rem;
+              width: 2rem;
+            }
+          
+          }
+
+        }
+
+        &.left {
+          .line.col{
+            align-items: start;
+          }
+        }
+      }
+      
+    }
+    // .logo{
+    //   width: 20rem;
+    //   background-color: $ghost_white;
+    // }
+  }
+
+  .road {
+    &-right{
+      background-color: v.$ghost_white;
+    }
+  }
+}
+</style>

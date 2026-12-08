@@ -1,0 +1,246 @@
+---
+import { Image } from 'astro:assets';
+import github from '../assets/images/logos/social-media/github.svg';
+import linkedin from '../assets/images/logos/social-media/linkedin.svg';
+import email from '../assets/images/logos/social-media/email.svg';
+import personal from '../assets/images/my_photo.jpg';
+---
+<div  class="zero container">
+    <div class="main">
+        <div class="presentation">
+            <div class="title">
+                <h1>Mauricio Romero</h1>
+                <div class="animated">
+                    <h2 id="movingtext">FullStack developer</h2>
+                    <div id="bar" class="bar"></div>
+                </div>
+                <p>and a french fries lover.</p>
+            </div>
+            <div class="content">
+                <!-- <h3>Currently Head of web development at <a>Go Sharp</a> </h3> -->
+                 <p>Full Stack Web developer who loves to learn new frameworks from front to back-end, 
+                    more interested in the back-end coding and really interested in the whole designing, 
+                    implementing and maintaining web projects.</p>
+            </div>
+        </div>
+        <div class="side-section">
+            <div class="person-image">
+                <!-- <img src="https://img.freepik.com/vector-gratis/ilustracion-icono-vector-dibujos-animados-hueso-mordedura-perro-pug-lindo-naturaleza-animal-icono-concepto-aislado-premium_138676-7370.jpg?size=338&ext=jpg&ga=GA1.1.2113030492.1720137600&semt=sph"> -->
+                <!-- <img src="./static/images/my_photo.jpg"> -->
+                <Image src = {personal} alt="personal photograph in japan :D " loading='eager'/>
+            </div>
+            <div class="social-media">
+                <a target="_blank" href="https://github.com/MauIR42?tab=repositories">
+                    <Image src = {github} alt="github icon" class="social" loading='eager'/>
+                </a>
+                <a target="_blank" href="https://www.linkedin.com/in/mauricio-isaac-romero-ponce-295b77183?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BM%2Br2mN%2BPT6ObGPu%2B63fkkQ%3D%3D">
+                    <Image src = {linkedin} alt="linkedin icon" class="social" loading='eager'/>
+                </a>
+                <a target="_blank" href="mailto:mauricio.isaac.romero.ponce@gmail.com">
+                    <Image src = {email} alt="email icon" class="social" loading='eager'/>
+                </a>
+            </div>
+        </div>
+    </div>
+    <!--<div class="animated-text">
+        <p> I'm a 
+            <bold >Web developer</bold>
+            <bold class="back">Back-end lover</bold> 
+            <bold class="sass">Designer Enthusiast</bold>
+        <p>
+        <div class="bar"></div>
+    </div>-->
+</div>
+
+<style lang="scss">
+@use "../styles/variables" as v;
+@use '../styles/queries.scss';
+
+.zero {
+  margin-top: 1rem;
+  margin-bottom: 5rem;
+  .main{
+    display: flex;
+    justify-content: space-between;
+    gap: 10rem;
+    margin-bottom: 5rem;
+    .side-section{
+      .person-image img{
+        align-self: center;
+        margin: auto;
+        width: 40rem;
+        height: 53rem;
+        border-radius: 50% 20% / 10% 40%;
+      }
+  
+      .social-media{
+        margin-top: 5rem;
+        display: flex;
+        // gap: 2rem;
+        align-items: center;
+        justify-content: space-around;
+        border: 8px solid v.$ghost_white;
+        border-radius: 20px;
+        padding: 1rem 0;
+        .social{
+            width: 8rem;
+            // display: block;
+            height: 8rem;
+            filter: invert(66%) sepia(75%) saturate(3581%) hue-rotate(351deg) brightness(97%) contrast(85%);
+            
+        }
+  
+        .social:hover{
+          filter: invert(91%) sepia(72%) saturate(2802%) hue-rotate(184deg) brightness(117%) contrast(95%);
+          transition: all 0.2s;
+        }
+      }
+    }
+    
+    .presentation{
+      display: block;
+      
+      div.title{
+        margin-bottom: 1.5rem;
+        h1{
+          margin-bottom: 4rem;
+          color: v.$strong-coral;
+        }
+        .animated{
+          display: flex;
+
+          h2{
+            margin-bottom: 0.5rem;
+            color: v.$ghost_white;
+            padding-right: 5px;
+            // border-color: $gunmetal;
+
+            border-right: 5px solid v.$ghost_white;
+            -webkit-transition-property: -webkit-transform;
+            -webkit-transition-duration: 0.8s;
+            -webkit-animation-name: cursor;
+            -webkit-animation-iteration-count: infinite;
+            -webkit-animation-timing-function: linear;
+            
+            -moz-transition-property: -moz-transform;
+            -moz-animation-name: cursor; 
+            -moz-animation-duration: 0.8s; 
+            -moz-animation-iteration-count: infinite;
+            -moz-animation-timing-function: linear;
+            
+            transition-property: transform;
+            animation-name: cursor; 
+            animation-duration: 0.8s; 
+            animation-iteration-count: infinite;
+            animation-timing-function: linear;
+          }
+        }
+        p {
+          color: v.$ghost_white;
+        }
+      }
+      div.content{
+          font-size: 3rem;
+          line-height: 1.6;
+          color: v.$battleship-grey;
+      }
+    }
+  }
+  .animated-text{
+    color: v.$ghost_white;
+    margin-bottom: 5rem;
+    display: flex;
+    font-size: 10rem;
+    // display: inline-block;
+    // h1{
+    //   display: inline;
+    // }
+    gap: 10px;
+    bold{
+      color: v.$strong-coral;
+      &.back{
+        color: #048BA8;
+      }
+
+      &.sass{
+        // color: #048BA8;
+        // color: #2E4057;
+        color: #058C42;
+      }
+    }
+
+  }
+
+}
+
+@-webkit-keyframes cursor {
+  from {border-color: inherit;}
+  to {border-color: v.$gunmetal;}
+}
+
+@-moz-keyframes cursors {
+  from {border-color: inherit;}
+  to {border-color: v.$gunmetal;}
+  // from {-moz-transform: rotate(0deg);}
+  // to {-moz-transform: rotate(360deg);}
+}
+
+@keyframes cursor {
+  from {border-color: inherit;}
+  to {border-color: v.$gunmetal;}
+  // from {transform: rotate(0deg);}
+  // to {transform: rotate(360deg);}
+}
+</style>
+
+<script>
+
+const delay = (ms: number) => new Promise( res => setTimeout(res,ms));
+
+async function add(obj:any,word:string,color:string){
+    let bar = document.getElementById("bar");
+    let len = obj.textContent.length;
+    for(let i =0; i<len -1;i++){
+        let c_t = obj.textContent;
+        obj.textContent = c_t.substring(0,c_t.length-1);
+        await delay(100);        
+    }
+    let text = "";
+    obj.style.color  = color;
+    if(bar)
+      bar.style.borderColor = color;
+    for(let i =0; i<word.length;i++){
+        text += word[i]
+        obj.textContent = text
+        await delay(100);
+    }
+}
+
+
+function init(){
+
+    let texts = [
+        {"text":"Fullstack developer","color":"#F8F4F9"},
+        {"text":"Amateur designer","color":"#6699CC"},
+        {"text":"Back-end nerd","color":"#040F16"},
+        {"text":"Your next developer","color":"#5158bb"},
+        // {"text":"Fullstack Developer","color":"text-white"},
+        // {"text":"Fullstack Developer","color":"text-white"},
+    
+    ]
+
+    let subtitle = document.getElementById("movingtext");
+    
+    let curr_indx = 0;
+    const interval = setInterval(()=>{
+        let next = ++curr_indx % texts.length
+        let text = texts[ next]['text'];
+        let color = texts[next]['color'];
+        add(subtitle,text,color);
+    }, 5000)
+
+}
+
+window.onload = init;
+
+</script>

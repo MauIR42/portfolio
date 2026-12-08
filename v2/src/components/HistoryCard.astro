@@ -1,0 +1,130 @@
+---
+interface Props{
+    title: string,
+    type: string,
+    places: string[],
+    direction: string,
+    from: string,
+    to: string,
+    isLeft: boolean
+}
+const {title, type, places, direction, from, to, isLeft} = Astro.props;
+// const nPlaces = places.split(",");
+const mainPlace = places[0];
+places.shift()
+---
+
+<div class="road-row">
+    {isLeft && <div class="road left"></div>}
+    <div class="experience">
+        <p class="title">{title}</p>
+        <div class="basic">
+            <p><bold>Type:</bold> {type}</p>
+            <div class="place">
+                <p> <bold>Place:</bold> {mainPlace}</p>
+                {places.map((place: string) => <p class="skill">{place}</p>)}
+                <!-- <p> Instituto Politécnico Nacional (IPN)</p> -->
+            </div>
+            <div class="direction"><bold>Direction:</bold> {direction}</div>
+            <div class="dates">
+                <p> <bold>From:</bold> {from} <bold>To:</bold> {to} </p>
+            </div>
+        </div>
+        <div class="description active">
+            <slot/>
+        </div>
+    </div>
+</div>
+
+<style lang="scss">
+@use "../styles/variables" as v;
+@use '../styles/queries.scss';
+.road-row{
+      display: flex;
+      .experience{
+        line-height: 1.5;
+        width: 80rem;
+        box-shadow: 0 2.4rem 4.8rem rgba(0, 0, 0, 0.700);
+        // padding: 0 2rem;
+        background-color: v.$gunmetal;
+        color: v.$ghost_white;
+        margin-bottom: 6rem;
+        padding: 2rem 2rem;
+        border-radius: 12px;
+        .title{
+          font-size: 2.1rem;
+          font-weight: 600;
+          margin-bottom: 1rem;
+        }
+        .basic{
+          display: inline-block;
+          background-color: v.$gunmetal;
+          color: v.$ghost_white;
+          // width: 50rem;
+          border-radius: 12px;
+          // padding: 1rem 3rem;
+          padding: 1rem;
+          bold{
+            color: v.$coral;
+          }
+
+        }
+        .description{
+          margin-top: 1rem;
+          display: none;
+          // text-align: justify;
+          color: v.$ghost_white;
+          font-weight: 400;
+          line-height: 1.6;
+          // letter-spacing: 1;
+          &.active{
+            display: block;
+          }
+        }
+
+        &.right{
+          text-align: right;
+        }
+      }
+      .road{
+        width: 40rem;
+        // z-index: 5;
+        // display: flex;
+        // align-items: center;
+        margin: auto;
+        .line {
+          display: flex;
+          align-items: center;
+          gap: 5px;
+          // overflow: hidden;
+          .dot{
+            width: 5rem;
+            height: 2rem;
+            background-color: v.$gunmetal;
+            // &:nth-last-child(){
+            //   // rot
+            // }
+          }
+
+          &.col {
+            flex-direction: column;
+            // justify-content: ;
+            align-items: end;
+            .dot{
+              height: 5rem;
+              width: 2rem;
+            }
+          
+          }
+
+        }
+
+        &.left {
+          .line.col{
+            align-items: start;
+          }
+        }
+      }
+      
+    }
+</style>
