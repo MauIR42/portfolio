@@ -11,6 +11,7 @@
   "dependencies": {
     "@fontsource-variable/nunito": "^5.1.1",
     "astro": "^5.1.9",
-    "sass": "^1.83.4"
+    "sass": "^1.83.4",
+    "typewriter-effect": "^3.3.0"
   }
 }

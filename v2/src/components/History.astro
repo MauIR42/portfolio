@@ -14,39 +14,64 @@ import HistoryCard from "./HistoryCard.astro"
             from="August 2016"
             to="December 2021"
             isLeft={false}>
-                <p>One of the best places where I have studied. Here I developed my skills on embbeded systems and on web development. 
-                    My last project which I graduated with, was a web application with Angular and Django, this app used users grocery's information 
-                    ( web app and an embbeded system scale to upload the information) and what the user likes ( recommendation system with fuzzy system )
-                    to recommend recipies.
+                <p>During my Computer Systems Engineering studies at ESCOM-IPN, I developed a strong foundation in embedded systems 
+                  and web development. For my graduation project, I built an Angular and Django application that collected users’ 
+                  grocery data through a web interface and an embedded scale. I also developed a fuzzy logic recommendation system 
+                  that suggested recipes based on users’ grocery data and preferences.
                 </p>
             </HistoryCard>
             <HistoryCard
-            title="Web developer" 
+            title="Jr. Fullstack developer" 
             type="Job"
             places={["Go Sharp"]}
             direction="Mexico city"
             from="July 2019"
             to="January 2021"
             isLeft={true}>
-                <p>Migration of code implementation from Django or Angular JS to Angular (9-14) and 
-                    Django Rest, while fixing bugs in previous and current app version. 
-                    Implementation of new technologies such as Celery to redis for backend forms 
-                    validations with database, upload documents to Amazon S3 or Azure Blob storage.
-                </p>
+            <ul class="history-list">
+              <li> Contributed to the migration of four AngularJS applications to Angular and TypeScript, updating interfaces and application
+components.</li>
+              <li>Developed data-migration scripts and procedures, and improved input validation in web applications</li>
+            </ul>
             </HistoryCard>
             <HistoryCard
-            title="Head of web development" 
+            title="Principal Full-Stack Engineer" 
             type="Job"
-            places={["Go Sharp"]}
+            places={["Artificial Dynamics"]}
             direction="Mexico city"
             from="January 2021"
-            to="Present"
+            to="August 2026"
             isLeft={false}>
-            <p>Migration of code implementation from Django or Angular JS to Angular (9-14) and 
-                Django Rest, while fixing bugs in previous and current app version. 
-                Implementation of new technologies such as Celery to redis for backend forms 
-                validations with database, upload documents to Amazon S3 or Azure Blob storage.
-            </p>
+            <p>Enterprise scheduling, fleet monitoring, camera-event visualization and data-management applications.</p>
+            <ul class="history-list">
+                <li>Built an enterprise scheduling platform with a small team, delivering Angular interfaces and Python/Django services for data imports, daily and weekly planning, and map-based driver assignments.
+                </li>
+                <li>
+                    Owned the redesign of file-import workflows from business-rule analysis and schema design through technology selection, implementation and deployment, supporting files with up to approximately one million records.
+                </li>
+                <li>
+                    Optimized PostgreSQL data access by replacing repeated database calls and Python-side data assembly with SQL joins and Django
+                    ORM relationship queries.
+                </li>
+                <li>
+                    Refactored scheduler state management with NgRx across account, group, project and program scopes, synchronizing operational
+                    catalogs between forms and maps without redundant fetches after updates.
+                </li>
+                <li>
+                    Modernized a fleet-monitoring application from Angular 7 to 20, replacing location polling with Firebase real-time subscriptions for driver-map updates.
+                </li>
+                <li>
+                    Implemented a factory pattern for AWS S3 and Huawei OBS storage integrations, selecting providers through environment
+                    configuration instead of manual code changes during releases.
+                </li>
+                <li>
+                    Consolidated frontend and backend releases into one Docker Compose deployment pipeline and introduced multistage Docker builds.
+                    Wrote component tests with Vitest to verify input-driven rendering and expected service interactions.
+                </li>
+                <li>
+                    Provided technical guidance to six developers through selected code reviews, coding conventions, development workflows and Jira task and sprint planning.
+                </li>
+            </ul>
             </HistoryCard>
         </div>
     </div> 
@@ -164,5 +189,12 @@ import HistoryCard from "./HistoryCard.astro"
       background-color: v.$ghost_white;
     }
   }
+
 }
+.history-list{
+    list-style-type: none;
+    li {
+      margin-bottom: 12px;
+    }
+  }
 </style>

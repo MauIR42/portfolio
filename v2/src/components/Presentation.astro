@@ -11,16 +11,15 @@ import personal from '../assets/images/my_photo.jpg';
             <div class="title">
                 <h1>Mauricio Romero</h1>
                 <div class="animated">
-                    <h2 id="movingtext">FullStack developer</h2>
-                    <div id="bar" class="bar"></div>
+                    <h3 id="movingtext"></h3>
+                    <!-- <div id="bar" class="bar"></div> -->
                 </div>
-                <p>and a french fries lover.</p>
+                <div><h4>Senior Full-Stack Engineer | Python, TypeScript, AWS</h4></div>
             </div>
             <div class="content">
                 <!-- <h3>Currently Head of web development at <a>Go Sharp</a> </h3> -->
-                 <p>Full Stack Web developer who loves to learn new frameworks from front to back-end, 
-                    more interested in the back-end coding and really interested in the whole designing, 
-                    implementing and maintaining web projects.</p>
+                 <p>Full-stack engineer with <strong>+7</strong> years building web applications, including <strong>5 years</strong> with Python. 
+                    Delivers operational workflows across Typescript frameworks, Python Rest APIs, databases and deployment.</p>
             </div>
         </div>
         <div class="side-section">
@@ -143,6 +142,7 @@ import personal from '../assets/images/my_photo.jpg';
           font-size: 3rem;
           line-height: 1.6;
           color: v.$battleship-grey;
+          margin-top: 25px;
       }
     }
   }
@@ -194,53 +194,36 @@ import personal from '../assets/images/my_photo.jpg';
 </style>
 
 <script>
+  // import Typewriter from 'typewriter-effect/dist/core'
+  import Typewriter from 'typewriter-effect/dist/core';
+  var app = document.getElementById('movingtext');
+  console.log(app)
 
-const delay = (ms: number) => new Promise( res => setTimeout(res,ms));
+var typewriter = new Typewriter(app, {
+  loop: true,
+  delay: 75,
+});
 
-async function add(obj:any,word:string,color:string){
-    let bar = document.getElementById("bar");
-    let len = obj.textContent.length;
-    for(let i =0; i<len -1;i++){
-        let c_t = obj.textContent;
-        obj.textContent = c_t.substring(0,c_t.length-1);
-        await delay(100);        
-    }
-    let text = "";
-    obj.style.color  = color;
-    if(bar)
-      bar.style.borderColor = color;
-    for(let i =0; i<word.length;i++){
-        text += word[i]
-        obj.textContent = text
-        await delay(100);
-    }
-}
+//         {"text":"Fullstack developer","color":"#F8F4F9"},
+//         {"text":"Amateur designer","color":"#6699CC"},
+//         {"text":"Back-end nerd","color":"#040F16"},
+//         {"text":"Your next developer","color":"#5158bb"},
 
-
-function init(){
-
-    let texts = [
-        {"text":"Fullstack developer","color":"#F8F4F9"},
-        {"text":"Amateur designer","color":"#6699CC"},
-        {"text":"Back-end nerd","color":"#040F16"},
-        {"text":"Your next developer","color":"#5158bb"},
-        // {"text":"Fullstack Developer","color":"text-white"},
-        // {"text":"Fullstack Developer","color":"text-white"},
-    
-    ]
-
-    let subtitle = document.getElementById("movingtext");
-    
-    let curr_indx = 0;
-    const interval = setInterval(()=>{
-        let next = ++curr_indx % texts.length
-        let text = texts[ next]['text'];
-        let color = texts[next]['color'];
-        add(subtitle,text,color);
-    }, 5000)
-
-}
-
-window.onload = init;
+typewriter
+  .pauseFor(500)
+  .typeString('<span style=" color:#F8F4F9" >Senior Full-Stack Engineer</span>')
+  .pauseFor(1500)
+  .deleteAll()
+  .typeString('<span style="color:#6699CC" >Python Backend Engineer</span>')
+  .pauseFor(1500)
+  .deleteAll()
+  .typeString('<span style="color:#040F16" >Angular & TypeScript Engineer</span>')
+  .pauseFor(1500)
+  .deleteAll()
+  .typeString('<span style="color:#5158bb" >AWS-Focused Software Engineer</span>')
+  .pauseFor(1500)
+  .deleteAll()
+  .pauseFor(1000)
+  .start();
 
 </script>
