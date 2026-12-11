@@ -10,7 +10,8 @@
   },
   "dependencies": {
     "@fontsource-variable/nunito": "^5.1.1",
-    "astro": "^5.1.9",
+    "astro": "^7.5.1",
+    "astro-icon": "^1.2.0",
     "sass": "^1.83.4",
     "typewriter-effect": "^3.3.0"
   }
