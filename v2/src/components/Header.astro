@@ -7,7 +7,6 @@ import  menu  from "../assets/icons/menu.svg";
 <div class="header " id="main">
     <div class="mobile-icon" id="butonStatus">
       <Image src={menu}, alt="menu icon" onclick="activeMenu()" loading="eager"></Image>
-        <!-- <img src="./static/icons/menu.svg" > -->
     </div>
     <div class="eye">  
         <div class="pupile"></div>          
@@ -17,6 +16,7 @@ import  menu  from "../assets/icons/menu.svg";
         <a  id="portfolio-button" onclick="select('portfolio')">Portfolio</a>
         <a  id="skills-button" onclick="select('skills')">Skills</a>
     </nav>
+    <a class="download-btn" href="./Mauricio_Romero_CV.pdf" target="_blank" download>download CV</a>
 </div>
 <div class="mobile-menu" id="mobile-menu">
     <nav class="mainNav container">
@@ -29,6 +29,24 @@ import  menu  from "../assets/icons/menu.svg";
 <style lang="scss">
 @use '../styles/_variables.scss' as v;
 @use '../styles/queries.scss';
+
+.download-btn {
+  background-color: v.$strong-coral;
+  // color: v.$gunmetal;
+  border: 1px solid v.$strong-coral;
+  // border-color: v.$strong-coral;
+  color: white;
+  font-size: 1.8rem;
+  padding: 1rem 0.8rem;
+  border-radius: 9px;
+  &:hover{
+    background-color: transparent;
+    border-color: v.$strong-coral;
+
+    color: v.$strong-coral;
+  }
+}
+
 .header{
   &.active {
     .mobile-icon {
