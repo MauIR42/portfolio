@@ -23,7 +23,9 @@ import astro from"../assets/images/logos/frameworks/astro.svg";
 
 import mock from "../assets/images/mock_project.gif";
 import astroP from "../assets/images/portfolio.gif";
-
+import portfolio from "../../public/projects/portfolio.png"
+import EDF from "../../public/projects/edf-reader.png"
+import arca from "../../public/projects/el-arca.png"
 
 const images: Record<string,ImageMetadata> = {
     'mongo': mongo,
@@ -36,13 +38,19 @@ const images: Record<string,ImageMetadata> = {
     'astroP': astroP,
     'astro': astro
 }
+
+const projectImages: Record<string,ImageMetadata> = {
+  "portfolio": portfolio,
+  "EDF": EDF,
+  "arca": arca
+}
 const {tag,type,technologies,title,description,bullets, image, repoUrl, liveUrl} = Astro.props;
 ---
 
 <article class="project-card">
   <a class="project-image" href="/projects/el-arca" aria-label="View the El Arca project">
-    <img
-      src={image}
+    <Image
+      src={projectImages[image]}
       alt={title}
       loading="lazy"
     />
@@ -122,7 +130,7 @@ const {tag,type,technologies,title,description,bullets, image, repoUrl, liveUrl}
     background: rgb(37 39 53 / 90%);
     border: 1px solid rgb(248 244 249 / 20%);
     border-radius: 999px;
-    font-size: 0.78rem;
+    font-size: 1rem;
   }
 
   .project-content {
