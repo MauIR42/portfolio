@@ -55,10 +55,11 @@ const projectImages: Record<string,ImageMetadata> = {
   'gosharp': gosharp
 }
 const {tag,type,technologies,title,description,bullets, image, repoUrl, liveUrl, productLabel} = Astro.props;
+const ariaLabel = `View the ${title} project`
 ---
 
 <article class="project-card">
-  <a class="project-image" href={repoUrl ?? liveUrl} target="_blank" aria-label="View the El Arca project">
+  <a class="project-image" href={repoUrl ?? liveUrl} target="_blank" aria-label={ariaLabel}>
     <Image
       src={projectImages[image]}
       alt={title}
